@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GhostWriter Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #080808;
+      color: #d4d4d4;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+    .container { max-width: 580px; width: 100%; }
+    .header { margin-bottom: 40px; }
+    .logo {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 12px;
+    }
+    .logo-icon { font-size: 36px; }
+    .logo-text { font-size: 22px; font-weight: 700; letter-spacing: 0.1em; color: #00ff96; }
+    .logo-sub { font-size: 11px; color: #555; letter-spacing: 0.06em; margin-top: 2px; }
+    .tagline { color: #444; font-size: 12px; line-height: 1.6; }
+
+    .card {
+      background: #101010;
+      border: 1px solid #1e1e1e;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #00ff96; margin-bottom: 20px;
+      padding-bottom: 12px; border-bottom: 1px solid #1e1e1e;
+    }
+
+    .field { margin-bottom: 20px; }
+    .field label { display: block; font-size: 11px; color: #666; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    input[type="password"] {
+      width: 100%; background: #0d0d0d; border: 1px solid #2a2a2a;
+      border-radius: 8px; color: #d4d4d4; font-family: 'Courier New', monospace;
+      font-size: 13px; padding: 12px 14px; outline: none; transition: border-color 0.15s;
+    }
+    input:focus { border-color: #00ff96; }
+
+    .hint { font-size: 11px; color: #333; margin-top: 8px; line-height: 1.6; }
+    .hint a { color: #4488ff; text-decoration: none; }
+    .hint a:hover { text-decoration: underline; }
+
+    .save-btn {
+      background: #00ff96; color: #000; border: none; border-radius: 8px;
+      font-family: 'Courier New', monospace; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 24px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .save-btn:hover { background: #00e088; }
+
+    .status { margin-top: 12px; font-size: 12px; min-height: 18px; }
+    .status.ok { color: #00ff96; }
+    .status.err { color: #ff4444; }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .info-item { background: #0d0d0d; border: 1px solid #1a1a1a; border-radius: 8px; padding: 16px; }
+    .info-item-label { font-size: 10px; color: #555; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    .info-item-val { font-size: 13px; color: #ccc; }
+
+    .danger-zone .card-title { color: #ff4444; }
+    .clear-btn {
+      background: none; border: 1px solid #ff444433; color: #ff6666;
+      font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 9px 18px; border-radius: 7px; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .clear-btn:hover { background: #ff444415; border-color: #ff4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <div class="logo">
+        <span class="logo-icon">👻</span>
+        <div>
+          <div class="logo-text">GhostWriter</div>
+          <div class="logo-sub">AI TRACE ERASER — SETTINGS</div>
+        </div>
+      </div>
+      <p class="tagline">Configure your GhostWriter extension. Your API key is stored encrypted in Chrome sync storage and is never shared with anyone except the Anthropic API.</p>
+    </div>
+
+    <!-- API Key -->
+    <div class="card">
+      <div class="card-title">🔑 Anthropic API Key</div>
+      <div class="field">
+        <label for="api-key">API Key</label>
+        <input type="password" id="api-key" placeholder="sk-ant-api03-…" autocomplete="off" />
+        <div class="hint">
+          Get your API key from <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a>.<br>
+          GhostWriter uses Claude claude-opus-4-5 (most capable model) for best results.
+        </div>
+      </div>
+      <button class="save-btn" id="save-btn">Save Key</button>
+      <div class="status" id="status"></div>
+    </div>
+
+    <!-- Extension Info -->
+    <div class="card">
+      <div class="card-title">ℹ Extension Info</div>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-item-label">Version</div>
+          <div class="info-item-val">1.0.0</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-label">Model</div>
+          <div class="info-item-val">claude-opus-4-5</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-label">Manifest</div>
+          <div class="info-item-val">V3</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-label">Context Menu</div>
+          <div class="info-item-val">Enabled</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How to Use -->
+    <div class="card">
+      <div class="card-title">📖 How to Use</div>
+      <ul style="color:#666; font-size:12px; line-height:2; list-style:none;">
+        <li>1. <span style="color:#ccc">Popup Mode:</span> Click extension icon → paste text → click Humanize</li>
+        <li>2. <span style="color:#ccc">Context Menu:</span> Select text on any page → right-click → GhostWriter: Humanize</li>
+        <li>3. <span style="color:#ccc">Strength Levels:</span> Mild (vocab fix) / Moderate (full rewrite) / Aggressive (deep transform)</li>
+        <li>4. <span style="color:#ccc">Replace:</span> In result modal, click "Replace on Page" to swap text in any text field</li>
+      </ul>
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="card danger-zone">
+      <div class="card-title">⚠ Danger Zone</div>
+      <p style="font-size:12px; color:#555; margin-bottom:16px;">Remove all stored GhostWriter data from your browser.</p>
+      <button class="clear-btn" id="clear-btn">Clear All Data</button>
+    </div>
+
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
